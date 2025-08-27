@@ -1,0 +1,58 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Write(.env)",
+      "Edit(.env)"
+    ],
+    "allow": [
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(mkdir:*)",
+      "Bash(git add:*)",
+      "Bash(git config:*)",
+      "Bash(git commit:*)",
+      "Bash(make:*)",
+      "Bash(psql:*)",
+      "Bash(ls:*)",
+      "Edit(project-plans/*)",
+      "Read(project-plans/*)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__get-library-docs",
+      "Bash(curl:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker restart:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker rm:*)",
+      "Bash(go test:*)",
+      "Bash(go build:*)",
+      "Bash(go mod:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "TodoWrite",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'current=$(pwd); while [[ \"$current\" != \"/\" && ! -f \"$current/.claude/hooks/post_todowrite_task_review.sh\" ]]; do current=$(dirname \"$current\"); done; if [[ -f \"$current/.claude/hooks/post_todowrite_task_review.sh\" ]]; then \"$current/.claude/hooks/post_todowrite_task_review.sh\"; else echo \"Error: TodoWrite task review hook script not found\" >&2; exit 1; fi'",
+            "run_in_background": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command", 
+            "command": "bash -c 'current=$(pwd); while [[ \"$current\" != \"/\" && ! -f \"$current/.claude/hooks/fix_test_compilation.sh\" ]]; do current=$(dirname \"$current\"); done; if [[ -f \"$current/.claude/hooks/fix_test_compilation.sh\" ]]; then \"$current/.claude/hooks/fix_test_compilation.sh\"; else echo \"Test compilation fix hook not found\" >&2; fi'",
+            "run_in_background": true
+          }
+        ]
+      }
+    ]
+  }
+}
